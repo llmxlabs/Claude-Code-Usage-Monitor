@@ -12,6 +12,8 @@ use super::{build_agent, parse_iso8601, windows_credentials, PollError};
 use crate::diagnose;
 use crate::models::{limit_slug, UsageData, UsageLimit, UsageSection};
 
+mod agy;
+
 const ANTIGRAVITY_CREDENTIAL_TARGET: &str = "gemini:antigravity";
 const GOOGLE_TOKEN_URL: &str = "https://oauth2.googleapis.com/token";
 const EXPIRY_SKEW: Duration = Duration::from_secs(60);
@@ -73,7 +75,7 @@ pub(super) struct AntigravityQuotaSummaryResponse {
 
 #[derive(Deserialize)]
 pub(super) struct AntigravityQuotaSummaryGroup {
-    #[serde(rename = "displayName")]
+    #[serde(rename = "displayName", alias = "name")]
     display_name: Option<String>,
     description: Option<String>,
     buckets: Option<Vec<AntigravityQuotaSummaryBucket>>,
@@ -81,18 +83,27 @@ pub(super) struct AntigravityQuotaSummaryGroup {
 
 #[derive(Clone, Deserialize)]
 pub(super) struct AntigravityQuotaSummaryBucket {
-    #[serde(rename = "bucketId")]
+    #[serde(rename = "bucketId", alias = "id")]
     bucket_id: Option<String>,
-    #[serde(rename = "displayName")]
+    #[serde(rename = "displayName", alias = "name")]
     display_name: Option<String>,
     window: Option<String>,
-    #[serde(rename = "remainingFraction")]
+    #[serde(rename = "remainingFraction", alias = "remaining_fraction")]
     remaining_fraction: Option<f64>,
-    #[serde(rename = "resetTime")]
+    #[serde(rename = "resetTime", alias = "reset_time")]
     reset_time: Option<String>,
 }
 
 pub(super) fn poll_antigravity() -> Result<UsageData, PollError> {
+    // Unified consumer sessions return placeholder quotas on the legacy API.
+    // Let the official client handle authentication, even when a poll fails.
+    if let Some(path) = agy::installed_path() {
+        return agy::poll(&path);
+    }
+    if agy::unified_session() {
+        diagnose::log("Antigravity unified session requires agy usage --json");
+        return Err(PollError::NoCredentials);
+    }
     let creds = match read_antigravity_credentials() {
         Some(creds) => creds,
         None => {
@@ -379,6 +390,12 @@ fn parse_refresh_response(
 }
 
 pub(super) fn antigravity_credential_watch_signature() -> String {
+    if let Some(path) = agy::installed_path() {
+        return format!("agy|{:?}", file_stamp(&path));
+    }
+    if agy::unified_session() {
+        return "agy|missing".into();
+    }
     let Some(content) = windows_credentials::read_generic(ANTIGRAVITY_CREDENTIAL_TARGET) else {
         return format!("{ANTIGRAVITY_CREDENTIAL_TARGET}|missing");
     };

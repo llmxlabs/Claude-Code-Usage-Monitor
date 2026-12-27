@@ -320,6 +320,11 @@ fn outbound_hosts_are_listed() {
 const PROCESS_LAUNCHES: &[(&str, &str, &str)] = &[
     ("src/dashboard.rs", "executable", "the dashboard process"),
     (
+        "src/poller/antigravity/agy.rs",
+        "path",
+        "the installed Antigravity CLI reports quota without sharing its sign-in",
+    ),
+    (
         "src/studio_app.rs",
         "executable",
         "restart with the WARP renderer",

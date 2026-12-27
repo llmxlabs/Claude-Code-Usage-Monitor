@@ -72,13 +72,15 @@ In the default theme, left-click a provider tray icon to show or hide the widget
 | --- | --- |
 | Claude Code | Sign in with the Claude Code CLI or desktop app. Windows and WSL credentials are detected automatically. |
 | Codex | Install and sign in to the Codex CLI, then enable Codex in **Providers**. |
-| Google Antigravity | Sign in to Antigravity, then enable it in **Providers**. |
+| Google Antigravity | For a unified sign-in, install the Antigravity CLI and check that `agy usage --json` shows your limits. Enable Antigravity in **Providers**. |
 | OpenCode Go | Sign in to the OpenCode Console CLI with your Go workspace, then enable OpenCode in **Providers**. |
 | Cursor | Sign in to Cursor, then enable it in **Providers**. The local session is detected automatically. |
 | Grok Build | Run `grok login` in the Grok Build CLI, then enable Grok in **Providers**. The signed-in session is detected automatically. |
 | GitHub Copilot | Sign in with the Copilot CLI (`copilot`, then `/login`) or the GitHub CLI (`gh auth login`), then enable Copilot in **Providers**. The stored login is detected automatically. |
 | OpenRouter | Enable **OpenRouter** in **Providers** if your existing tools already use `OPENROUTER_API_KEY`. The monitor reads spending for that key only. |
 | Mistral Vibe | Run `vibe` and sign in when it asks, then enable Mistral in **Providers**. The stored key is detected automatically. |
+
+When the Antigravity CLI is installed in `%LOCALAPPDATA%\agy\bin` or `~/.gemini/bin`, the monitor runs `agy usage --json` at each refresh. The CLI handles Google sign-in. To show only Gemini in Compact Fluent Quad, keep **Antigravity (Gemini)** checked and uncheck **Antigravity (Claude + GPT)** in the context menu.
 
 For OpenCode Go, the monitor can read the existing OAuth sign-in for the official OpenCode Console at `https://opencode.ai/console`. The CLI owns and refreshes that sign-in. It stores it in `opencode-console/credential.json` under `XDG_DATA_HOME` or, by default, `~/.local/share`. If the session expires, sign in again with the CLI.
 

@@ -119,9 +119,10 @@ pub const PROVIDER_DESCRIPTORS: [ProviderDescriptor; ProviderId::ALL.len()] = [
         settings_description: "Collect usage from Google",
         native_menu_command_id: 62,
         default_enabled: false,
-        credentials: &[CredentialSource::CredentialManager(
-            "gemini:antigravity (Antigravity)",
-        )],
+        credentials: &[
+            CredentialSource::CliRefresh("agy usage --json (Antigravity)"),
+            CredentialSource::CredentialManager("gemini:antigravity (legacy only)"),
+        ],
     },
     ProviderDescriptor {
         id: ProviderId::OpenCode,
