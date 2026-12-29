@@ -501,6 +501,7 @@ pub(super) fn format_usage_line(base: &str, context: &DataContext) -> Option<Str
                 | "copilot"
                 | "mistral"
                 | "openrouter"
+                | "ollama"
         ))
         || (dynamic.is_none()
             && !matches!(
@@ -543,9 +544,8 @@ pub(super) fn format_usage_line(base: &str, context: &DataContext) -> Option<Str
     if dynamic.is_some() && context.get(&format!("{base}.available")) == Some(0.0) {
         return Some("--".into());
     }
-    // An uncapped OpenRouter key and an absent Antigravity window
-    // both lack a denominator for a percentage.
-    if (provider.starts_with("antigravity") || provider == "openrouter")
+    // An uncapped key or a missing window has no percentage to show.
+    if (provider.starts_with("antigravity") || matches!(provider, "openrouter" | "ollama"))
         && context.get(&format!("{provider}.{window}.available")) == Some(0.0)
     {
         return Some("--".into());

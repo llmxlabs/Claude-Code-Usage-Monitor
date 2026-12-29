@@ -80,6 +80,9 @@ mistral_window_title = "Mistral 使用量監控"
 openrouter_window_title = "OpenRouter 使用量監控"
 
 [translations]
+"Ollama Cloud" = "Ollama Cloud"
+"Collect usage from the local Ollama app" = "從本機 Ollama 應用程式取得用量"
+"Sign in to Ollama and refresh the monitor." = "請登入 Ollama，然後重新整理監視器。"
 "Use Windows default font" = "使用 Windows 預設字型"
 "Turn off to use Segoe UI for widget text" = "關閉後，小工具文字將使用 Segoe UI"
 "Absolute value" = "絕對值"

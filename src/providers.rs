@@ -18,6 +18,7 @@ pub enum ProviderId {
     Copilot = 6,
     Mistral = 7,
     OpenRouter = 8,
+    Ollama = 9,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -55,6 +56,8 @@ pub enum CredentialSource {
     ToolEnvironment(&'static str),
     /// The provider's CLI, run so that it refreshes its own stored sign-in.
     CliRefresh(&'static str),
+    /// An official local service handles sign-in. No token is sent by the monitor.
+    LocalService(&'static str),
     /// A credential the user copies in by hand. Not allowed for new providers.
     UserSupplied(&'static str),
 }
@@ -66,6 +69,7 @@ impl CredentialSource {
             | Self::CredentialManager(name)
             | Self::ToolEnvironment(name)
             | Self::CliRefresh(name)
+            | Self::LocalService(name)
             | Self::UserSupplied(name) => name,
         }
     }
@@ -76,6 +80,7 @@ impl CredentialSource {
             Self::CredentialManager(_) => "Windows Credential Manager",
             Self::ToolEnvironment(_) => "environment variable",
             Self::CliRefresh(_) => "CLI refresh",
+            Self::LocalService(_) => "Local service",
             Self::UserSupplied(_) => "user-supplied",
         };
         format!("{kind}: {}", self.name())
@@ -210,6 +215,16 @@ pub const PROVIDER_DESCRIPTORS: [ProviderDescriptor; ProviderId::ALL.len()] = [
         default_enabled: false,
         credentials: &[CredentialSource::ToolEnvironment("OPENROUTER_API_KEY")],
     },
+    ProviderDescriptor {
+        id: ProviderId::Ollama,
+        key: "ollama",
+        cache_key: "ollama",
+        display_name: "Ollama Cloud",
+        settings_description: "Collect usage from the local Ollama app",
+        native_menu_command_id: 70,
+        default_enabled: false,
+        credentials: &[CredentialSource::LocalService("Ollama (signed-in local server)")],
+    },
 ];
 
 // descriptor() indexes the table by the enum discriminant.
@@ -226,7 +241,7 @@ const _: () = {
 };
 
 impl ProviderId {
-    pub const ALL: [Self; 9] = [
+    pub const ALL: [Self; 10] = [
         Self::Claude,
         Self::Codex,
         Self::Antigravity,
@@ -236,6 +251,7 @@ impl ProviderId {
         Self::Copilot,
         Self::Mistral,
         Self::OpenRouter,
+        Self::Ollama,
     ];
 
     pub const fn descriptor(self) -> &'static ProviderDescriptor {

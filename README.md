@@ -3,7 +3,7 @@
 ![Windows](https://img.shields.io/badge/platform-Windows-blue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A lightweight, open-source Windows taskbar widget for monitoring Claude Code usage limits and reset times. It can also display usage for Codex, Google Antigravity, OpenCode Go, Cursor, Grok Build, GitHub Copilot, Mistral Vibe, and OpenRouter.
+A lightweight, open-source Windows taskbar widget for monitoring Claude Code usage limits and reset times. It can also display usage for Codex, Google Antigravity, OpenCode Go, Cursor, Grok Build, GitHub Copilot, Mistral Vibe, OpenRouter, and Ollama Cloud.
 
 See the [user guide](USER_GUIDE.md) for theme customisation and everyday settings,
 or the [changelog](CHANGELOG.md) for version history and notable changes.
@@ -14,7 +14,7 @@ or the [changelog](CHANGELOG.md) for version history and notable changes.
 
 - Displays current usage and time remaining until each limit resets
 - Counts usage up from zero or down from the full allowance, whichever you prefer
-- Supports Claude Code, Codex, Google Antigravity, OpenCode Go, Cursor, Grok Build, GitHub Copilot, Mistral Vibe, and OpenRouter
+- Supports Claude Code, Codex, Google Antigravity, OpenCode Go, Cursor, Grok Build, GitHub Copilot, Mistral Vibe, OpenRouter, and Ollama Cloud
 - Supports multiple accounts for Claude Code and Codex
 - Lives in the Windows taskbar with quick controls in the system tray
 - Supports multiple monitors and Windows startup
@@ -77,6 +77,7 @@ In the default theme, left-click a provider tray icon to show or hide the widget
 | Cursor | Sign in to Cursor, then enable it in **Providers**. The local session is detected automatically. |
 | Grok Build | Run `grok login` in the Grok Build CLI, then enable Grok in **Providers**. The signed-in session is detected automatically. |
 | GitHub Copilot | Sign in with the Copilot CLI (`copilot`, then `/login`) or the GitHub CLI (`gh auth login`), then enable Copilot in **Providers**. The stored login is detected automatically. |
+| Ollama Cloud | Sign in to the Ollama app, leave it running and enable **Ollama Cloud** under **Providers**. See [supported plans](USER_GUIDE.md#ollama-cloud). |
 | OpenRouter | Enable **OpenRouter** in **Providers** if your existing tools already use `OPENROUTER_API_KEY`. The monitor reads spending for that key only. |
 | Mistral Vibe | Run `vibe` and sign in when it asks, then enable Mistral in **Providers**. The stored key is detected automatically. |
 

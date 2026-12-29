@@ -277,6 +277,7 @@ mod copilot;
 mod cursor;
 mod grok;
 mod mistral;
+mod ollama;
 mod opencode;
 mod openrouter;
 mod retry_after;
@@ -336,6 +337,11 @@ const PROVIDER_POLLERS: [ProviderPoller; ProviderId::ALL.len()] = [
         poll: |_| openrouter::poll_openrouter(),
         // An inherited process environment cannot change until restart.
         credential_watch: |_| Vec::new(),
+    },
+    ProviderPoller {
+        id: ProviderId::Ollama,
+        poll: |_| ollama::poll_ollama(),
+        credential_watch: ollama::credential_watch_snapshot,
     },
 ];
 
@@ -616,6 +622,7 @@ fn usage_from_fixture(provider: ProviderId, body: &str) -> Option<UsageData> {
         ProviderId::Copilot => copilot::usage_from_fixture(body),
         ProviderId::Mistral => mistral::usage_from_fixture(body),
         ProviderId::OpenRouter => openrouter::usage_from_fixture(body),
+        ProviderId::Ollama => ollama::usage_from_fixture(body),
     }
 }
 

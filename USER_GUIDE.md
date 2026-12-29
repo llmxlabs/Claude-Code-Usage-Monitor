@@ -9,6 +9,7 @@ The instructions below use the app's English labels.
 - [Open the dashboard](#open-the-dashboard)
 - [Duplicate and customise a built-in theme](#duplicate-and-customise-a-built-in-theme)
 - [Choose providers and refresh usage](#choose-providers-and-refresh-usage)
+- [Ollama Cloud](#ollama-cloud)
 - [OpenRouter spending](#openrouter-spending)
 - [Show used or remaining allowance](#show-used-or-remaining-allowance)
 - [Windows VM testing for developers](#windows-vm-testing-for-developers)
@@ -107,6 +108,19 @@ The setting saves automatically. The default theme and Compact Fluent Quad
 support both directions. Custom themes need to support this setting too; a
 theme that always displays consumed usage may stay unchanged. See the
 [theme binding notes](README.md#usage) if you are editing usage expressions.
+
+## Ollama Cloud
+
+Sign in to Ollama on this PC and leave the app running. Enable **Ollama Cloud**
+under **Settings > Providers**. The widget shows the session and weekly usage
+limits and their reset times when your plan reports them. Plans that report
+only a dollar balance have no percentage to display.
+
+The monitor reads the [balance endpoint](https://docs.ollama.com/api/balance)
+at `http://127.0.0.1:11434/api/balance` on the default local port. Ollama handles
+cloud authentication. The monitor sends no credentials and ignores proxies
+and redirects for this request. If usage is unavailable, check that Ollama is
+running and signed in, then choose **Refresh**.
 
 ## OpenRouter spending
 

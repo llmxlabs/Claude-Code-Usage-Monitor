@@ -1244,6 +1244,44 @@ fn openrouter_uncapped_usage_keeps_dollars_and_hides_missing_limits() {
 }
 
 #[test]
+fn ollama_session_only_hides_weekly_gauge_instead_of_reporting_zero() {
+    let data = AppUsageData::from_iter([(
+        ProviderId::Ollama,
+        crate::models::UsageData {
+            session: crate::models::UsageSection {
+                available: true,
+                percentage: 26.0,
+                ..Default::default()
+            },
+            ..Default::default()
+        },
+    )]);
+    let runtime = ThemeRuntime::from_providers(ProviderSet::from_enabled([ProviderId::Ollama]))
+        .with_poll_state(true, false);
+    let ctx = DataContext::from_usage_with_runtime(Some(&data), &Canvas::default(), runtime);
+    assert_eq!(
+        format_template("{ollama.session.display:usage_line}", &ctx),
+        "26%"
+    );
+    assert_eq!(
+        format_template("{ollama.weekly.display:usage_line}", &ctx),
+        "--"
+    );
+    let theme = ThemeDocument::starter();
+    for id in ["ollama-weekly-segments", "ollama-weekly-value"] {
+        let i = theme.surfaces[0]
+            .children
+            .iter()
+            .position(|layer| layer.id == id)
+            .unwrap();
+        assert!(
+            resolve_object_bounds_with_runtime(&theme, 0, i, Some(&data), runtime).is_none(),
+            "{id}"
+        );
+    }
+}
+
+#[test]
 fn starter_theme_round_trips_and_validates() {
     let theme = ThemeDocument::starter();
     assert!(theme.validate().is_empty());
@@ -1256,11 +1294,11 @@ fn starter_theme_round_trips_and_validates() {
         })
         .collect::<Vec<_>>();
     // Each Classic progress layer carries its light-mode colours, so the
-    // 1.4.9 palette follows the taskbar mode from one layer: five providers
+    // 1.4.9 palette follows the taskbar mode from one layer: six providers
     // over two windows, plus Grok, Copilot, Mistral and OpenRouter, which fill only the
     // long-window row, plus a credit overlay on that row for the three
     // providers that report credits, plus the eight-segment Fable layer.
-    assert_eq!(segments, [vec![10; 5 * 2 + 4 + 3], vec![8; 1]].concat());
+    assert_eq!(segments, [vec![10; 6 * 2 + 4 + 3], vec![8; 1]].concat());
     assert!(theme.surfaces[0]
         .children
         .iter()
@@ -2461,8 +2499,8 @@ fn starter_adapts_width_segments_and_collapsed_provider_rows() {
         ),
         (
             ThemeRuntime::from_providers(ProviderSet::from_enabled(ProviderId::ALL)),
-            905,
-            2,
+            885,
+            1,
         ),
     ] {
         let (canvas_width, canvas_height) = resolve_surface_size(&theme, 0, None, runtime);

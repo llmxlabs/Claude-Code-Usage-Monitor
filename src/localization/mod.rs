@@ -119,6 +119,10 @@ impl LanguageId {
                 strings.openrouter_token_expired_title,
                 strings.openrouter_token_expired_body,
             ),
+            ProviderId::Ollama => (
+                self.text("Ollama Cloud"),
+                self.text("Sign in to Ollama and refresh the monitor."),
+            ),
         }
     }
 

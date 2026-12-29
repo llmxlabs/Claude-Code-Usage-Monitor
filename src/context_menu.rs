@@ -318,6 +318,7 @@ pub fn rendered_label(
         "Copilot" => language.text("Copilot"),
         "Mistral" => language.text("Mistral"),
         "OpenRouter" => language.text("OpenRouter"),
+        "Ollama Cloud" => language.text("Ollama Cloud"),
         "Open Dashboard" => language.text("Open Dashboard"),
         "Every minute" => language.text("Every minute"),
         "Every 5 minutes" => language.text("Every 5 minutes"),
@@ -438,6 +439,13 @@ pub fn classic_context_menu() -> ContextMenuDocument {
                 "OpenRouter",
                 Action::ToggleProvider {
                     provider: Provider::OpenRouter,
+                },
+            ),
+            ContextMenuItem::action(
+                "provider-ollama",
+                "Ollama Cloud",
+                Action::ToggleProvider {
+                    provider: Provider::Ollama,
                 },
             ),
         ],

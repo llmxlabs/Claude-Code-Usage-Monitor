@@ -78,6 +78,9 @@ mistral_window_title = "Mistral Kullanım İzleyicisi"
 openrouter_window_title = "OpenRouter Kullanım İzleyicisi"
 
 [translations]
+"Ollama Cloud" = "Ollama Cloud"
+"Collect usage from the local Ollama app" = "Yerel Ollama uygulamasından kullanım verilerini al"
+"Sign in to Ollama and refresh the monitor." = "Ollama’da oturum açın ve izleyiciyi yenileyin."
 "Use Windows default font" = "Windows varsayılan yazı tipini kullan"
 "Turn off to use Segoe UI for widget text" = "Widget metninde Segoe UI kullanmak için kapatın"
 "Absolute value" = "Mutlak değer"

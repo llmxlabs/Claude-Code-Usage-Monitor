@@ -78,6 +78,9 @@ mistral_window_title = "Monitor de uso do Mistral"
 openrouter_window_title = "Monitor de uso do OpenRouter"
 
 [translations]
+"Ollama Cloud" = "Ollama Cloud"
+"Collect usage from the local Ollama app" = "Obter o uso pelo aplicativo local do Ollama"
+"Sign in to Ollama and refresh the monitor." = "Entre no Ollama e atualize o monitor."
 "Use Windows default font" = "Usar a fonte padrão do Windows"
 "Turn off to use Segoe UI for widget text" = "Desative para usar Segoe UI no texto do widget"
 "Absolute value" = "Valor absoluto"

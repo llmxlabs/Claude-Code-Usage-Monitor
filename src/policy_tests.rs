@@ -264,6 +264,18 @@ fn outbound_hosts_are_listed() {
                 continue;
             }
             seen.insert(host.clone());
+            // The only cleartext request is to the local Ollama daemon. It has
+            // no authentication headers and cannot follow redirects or use a proxy.
+            if scheme == "http"
+                && host == "127.0.0.1"
+                && source.path == "src/poller/ollama.rs"
+                && source.text.matches("http://").count() == 1
+                && source
+                    .text
+                    .contains(r#""http://127.0.0.1:11434/api/balance""#)
+            {
+                continue;
+            }
             if scheme != "https" {
                 problems.push(format!(
                     "{}: {scheme}://{host} is not HTTPS; the app only uses TLS",

@@ -120,6 +120,7 @@ impl DataContext {
                     | "copilot"
                     | "mistral"
                     | "openrouter"
+                    | "ollama"
                     | "active"
             ) {
                 return None;

@@ -80,6 +80,9 @@ mistral_window_title = "ตัวติดตามการใช้งาน M
 openrouter_window_title = "ตัวติดตามการใช้งาน OpenRouter"
 
 [translations]
+"Ollama Cloud" = "Ollama Cloud"
+"Collect usage from the local Ollama app" = "ดูการใช้งานจากแอป Ollama ในเครื่อง"
+"Sign in to Ollama and refresh the monitor." = "ลงชื่อเข้าใช้ Ollama แล้วรีเฟรชตัวตรวจสอบ"
 "Use Windows default font" = "ใช้แบบอักษรเริ่มต้นของ Windows"
 "Turn off to use Segoe UI for widget text" = "ปิดเพื่อใช้ Segoe UI สำหรับข้อความในวิดเจ็ต"
 "Absolute value" = "ค่าสัมบูรณ์"

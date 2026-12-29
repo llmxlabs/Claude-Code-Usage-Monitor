@@ -1804,6 +1804,168 @@
               "opacity": "1"
             }
           }
+        },
+        {
+          "id": "ollama-provider",
+          "name": "Ollama provider",
+          "render": "providers.ollama.enabled",
+          "visibility": "100",
+          "parent": "provider-row",
+          "width": "ceil(10 / max(1, providers.count)) * 11 - 1 + 4 + 62",
+          "height": "46",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "ollama-session-segments",
+          "name": "Ollama 5-hour segments",
+          "render": "!ollama.available || ollama.session.available",
+          "visibility": "100",
+          "parent": "ollama-provider",
+          "y": "11",
+          "width": "ceil(10 / max(1, providers.count)) * 11 - 1",
+          "height": "9",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "progress",
+            "value": "ollama.session.display",
+            "direction": "left_to_right",
+            "fill": {
+              "color": "#A78BFAFF",
+              "light_color": "#6841C6FF",
+              "opacity": "1"
+            },
+            "track": {
+              "color": "#444444FF",
+              "light_color": "#AAAAAAFF",
+              "opacity": "1"
+            },
+            "corner_radius": "1.5",
+            "segments": 10,
+            "segments_expression": "ceil(10 / max(1, providers.count))",
+            "segment_gap": "1"
+          }
+        },
+        {
+          "id": "ollama-session-value",
+          "name": "Ollama 5-hour value",
+          "render": "!ollama.available || ollama.session.available",
+          "visibility": "100",
+          "parent": "ollama-provider",
+          "x": "ceil(10 / max(1, providers.count)) * 11 - 1 + 4",
+          "y": "9",
+          "width": "62",
+          "height": "13",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "text",
+            "template": "{ollama.session.display:usage_line}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#C4B5FDFF",
+              "light_color": "#4C239DFF",
+              "opacity": "1"
+            }
+          }
+        },
+        {
+          "id": "ollama-weekly-segments",
+          "name": "Ollama 7-day segments",
+          "render": "!ollama.available || ollama.weekly.available",
+          "visibility": "100",
+          "parent": "ollama-provider",
+          "y": "27 - 8 * (ollama.available && !ollama.session.available)",
+          "width": "ceil(10 / max(1, providers.count)) * 11 - 1",
+          "height": "9",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "progress",
+            "value": "ollama.weekly.display",
+            "direction": "left_to_right",
+            "fill": {
+              "color": "#A78BFAFF",
+              "light_color": "#6841C6FF",
+              "opacity": "1"
+            },
+            "track": {
+              "color": "#444444FF",
+              "light_color": "#AAAAAAFF",
+              "opacity": "1"
+            },
+            "corner_radius": "1.5",
+            "segments": 10,
+            "segments_expression": "ceil(10 / max(1, providers.count))",
+            "segment_gap": "1"
+          }
+        },
+        {
+          "id": "ollama-weekly-value",
+          "name": "Ollama 7-day value",
+          "render": "!ollama.available || ollama.weekly.available",
+          "visibility": "100",
+          "parent": "ollama-provider",
+          "x": "ceil(10 / max(1, providers.count)) * 11 - 1 + 4",
+          "y": "25 - 8 * (ollama.available && !ollama.session.available)",
+          "width": "62",
+          "height": "13",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "text",
+            "template": "{ollama.weekly.display:usage_line}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#C4B5FDFF",
+              "light_color": "#4C239DFF",
+              "opacity": "1"
+            }
+          }
         }
       ]
     },
@@ -4367,7 +4529,7 @@
         {
           "id": "shared-tray-dot-cursor",
           "name": "Cursor Dot",
-          "render": "1",
+          "render": "!providers.ollama.enabled || providers.cursor.enabled",
           "visibility": "100",
           "x": "8",
           "y": "8",
@@ -4452,6 +4614,31 @@
             "type": "colour",
             "colour": {
               "color": "#00D2B4FF",
+              "opacity": "1"
+            }
+          },
+          "border": null,
+          "corner_radius": "6",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "shared-tray-dot-ollama",
+          "name": "Ollama Dot",
+          "render": "providers.ollama.enabled && !providers.cursor.enabled",
+          "visibility": "100",
+          "x": "8",
+          "y": "8",
+          "width": "21",
+          "height": "21",
+          "background": {
+            "type": "colour",
+            "colour": {
+              "color": "#A78BFAFF",
               "opacity": "1"
             }
           },
@@ -4791,6 +4978,331 @@
             "align": "center",
             "color": {
               "color": "#164F94FF"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ollama-tray-icon",
+      "name": "Ollama Cloud usage",
+      "render": "0",
+      "visibility": "100",
+      "placement": {
+        "reference": {
+          "region": "system_tray",
+          "display": 0
+        },
+        "nest": "tray_icon",
+        "horizontal": "right",
+        "vertical": "bottom",
+        "surface_horizontal": "right",
+        "surface_vertical": "bottom",
+        "offset_x": 0,
+        "offset_y": 0
+      },
+      "width": "64",
+      "height": "64",
+      "background": {
+        "type": "colour",
+        "colour": {
+          "color": "#FFFFFFFF",
+          "opacity": "1"
+        }
+      },
+      "border": null,
+      "mouse_events": {
+        "click": "toggle(\"main\", render)",
+        "double_click": "toggle(\"main\", render)",
+        "right_click": "show_context_menu(\"classic-v1\")"
+      },
+      "corner_radius": "3",
+      "layout": "freeform",
+      "align": "start",
+      "gap": "0",
+      "content": {
+        "type": "none"
+      },
+      "children": [
+        {
+          "id": "ollama-tray-high-outline",
+          "name": "Ollama high-usage black outline",
+          "render": "ollama.headline.percentage >= 90",
+          "visibility": "100",
+          "parent": "ollama-tray-icon",
+          "width": "64",
+          "height": "64",
+          "background": {
+            "type": "colour",
+            "colour": {
+              "color": "#492591FF",
+              "opacity": "1"
+            }
+          },
+          "border": null,
+          "corner_radius": "3",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "ollama-tray-low-fill",
+          "name": "Ollama normal black fill",
+          "render": "ollama.headline.percentage < 90",
+          "visibility": "100",
+          "parent": "ollama-tray-icon",
+          "x": "3",
+          "y": "3",
+          "width": "58",
+          "height": "58",
+          "background": {
+            "type": "colour",
+            "colour": {
+              "color": "#7246D8FF",
+              "opacity": "1"
+            }
+          },
+          "border": null,
+          "corner_radius": "1",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "ollama-tray-high-fill",
+          "name": "Ollama high-usage white fill",
+          "render": "ollama.headline.percentage >= 90",
+          "visibility": "100",
+          "parent": "ollama-tray-icon",
+          "x": "3",
+          "y": "3",
+          "width": "58",
+          "height": "58",
+          "background": {
+            "type": "colour",
+            "colour": {
+              "color": "#FFFFFFFF",
+              "opacity": "1"
+            }
+          },
+          "border": null,
+          "corner_radius": "1",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "ollama-tray-placeholder",
+          "name": "Ollama loading placeholder",
+          "render": "data.poll_ok == 0 || ollama.available == 0",
+          "visibility": "100",
+          "parent": "ollama-tray-icon",
+          "width": "52",
+          "height": "52",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "provider_mark",
+            "provider": "ollama",
+            "color": {
+              "color": "#FFFFFFFF"
+            }
+          },
+          "x": "6",
+          "y": "6"
+        },
+        {
+          "id": "ollama-tray-low-one-digit",
+          "name": "Ollama normal one-digit percentage",
+          "render": "data.poll_ok && ollama.available && ollama.headline.display < 9.5 && ollama.headline.percentage < 90",
+          "visibility": "100",
+          "parent": "ollama-tray-icon",
+          "width": "64",
+          "height": "64",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "text",
+            "template": "{ollama.headline.display:0}",
+            "font_family": "Arial Bold",
+            "font_size": "50",
+            "weight": "bold",
+            "rendering": "antialiased",
+            "contrast": "1.4",
+            "align": "center",
+            "color": {
+              "color": "#FFFFFFFF"
+            }
+          }
+        },
+        {
+          "id": "ollama-tray-low-two-digits",
+          "name": "Ollama normal two-digit percentage",
+          "render": "data.poll_ok && ollama.available && ollama.headline.display >= 9.5 && ollama.headline.display < 99.5 && ollama.headline.percentage < 90",
+          "visibility": "100",
+          "parent": "ollama-tray-icon",
+          "width": "64",
+          "height": "64",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "text",
+            "template": "{ollama.headline.display:0}",
+            "font_family": "Arial Bold",
+            "font_size": "42",
+            "weight": "bold",
+            "rendering": "antialiased",
+            "contrast": "1.4",
+            "align": "center",
+            "color": {
+              "color": "#FFFFFFFF"
+            }
+          }
+        },
+        {
+          "id": "ollama-tray-low-three-digits",
+          "name": "Ollama normal three-digit percentage",
+          "render": "data.poll_ok && ollama.available && ollama.headline.display >= 99.5 && ollama.headline.percentage < 90",
+          "visibility": "100",
+          "parent": "ollama-tray-icon",
+          "width": "64",
+          "height": "64",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "text",
+            "template": "{ollama.headline.display:0}",
+            "font_family": "Arial Bold",
+            "font_size": "30",
+            "weight": "bold",
+            "rendering": "antialiased",
+            "contrast": "1.4",
+            "align": "center",
+            "color": {
+              "color": "#FFFFFFFF"
+            }
+          }
+        },
+        {
+          "id": "ollama-tray-high-one-digit",
+          "name": "Ollama high-usage one-digit percentage",
+          "render": "data.poll_ok && ollama.available && ollama.headline.display < 9.5 && ollama.headline.percentage >= 90",
+          "visibility": "100",
+          "parent": "ollama-tray-icon",
+          "width": "64",
+          "height": "64",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "text",
+            "template": "{ollama.headline.display:0}",
+            "font_family": "Arial Bold",
+            "font_size": "50",
+            "weight": "bold",
+            "rendering": "antialiased",
+            "contrast": "1.4",
+            "align": "center",
+            "color": {
+              "color": "#492591FF"
+            }
+          }
+        },
+        {
+          "id": "ollama-tray-high-two-digits",
+          "name": "Ollama high-usage two-digit percentage",
+          "render": "data.poll_ok && ollama.available && ollama.headline.display >= 9.5 && ollama.headline.display < 99.5 && ollama.headline.percentage >= 90",
+          "visibility": "100",
+          "parent": "ollama-tray-icon",
+          "width": "64",
+          "height": "64",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "text",
+            "template": "{ollama.headline.display:0}",
+            "font_family": "Arial Bold",
+            "font_size": "42",
+            "weight": "bold",
+            "rendering": "antialiased",
+            "contrast": "1.4",
+            "align": "center",
+            "color": {
+              "color": "#492591FF"
+            }
+          }
+        },
+        {
+          "id": "ollama-tray-high-three-digits",
+          "name": "Ollama high-usage three-digit percentage",
+          "render": "data.poll_ok && ollama.available && ollama.headline.display >= 99.5 && ollama.headline.percentage >= 90",
+          "visibility": "100",
+          "parent": "ollama-tray-icon",
+          "width": "64",
+          "height": "64",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "text",
+            "template": "{ollama.headline.display:0}",
+            "font_family": "Arial Bold",
+            "font_size": "30",
+            "weight": "bold",
+            "rendering": "antialiased",
+            "contrast": "1.4",
+            "align": "center",
+            "color": {
+              "color": "#492591FF"
             }
           }
         }

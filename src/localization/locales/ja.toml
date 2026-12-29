@@ -80,6 +80,9 @@ mistral_window_title = "Mistral 使用量モニター"
 openrouter_window_title = "OpenRouter 使用量モニター"
 
 [translations]
+"Ollama Cloud" = "Ollama Cloud"
+"Collect usage from the local Ollama app" = "ローカルの Ollama アプリから使用状況を取得"
+"Sign in to Ollama and refresh the monitor." = "Ollama にログインし、モニターを更新してください。"
 "Use Windows default font" = "Windows の既定のフォントを使用"
 "Turn off to use Segoe UI for widget text" = "オフにするとウィジェットのテキストに Segoe UI を使用します"
 "Absolute value" = "絶対値"
